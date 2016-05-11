@@ -65,3 +65,37 @@ Welcome to the kqq-study-project wiki!<br>
 `.important {`<br>
   `.mixin2(2px) !important;`<br>
 `}`<br>
+>模式匹配与Guard表达式<br>
+`.mixin3 (dark,@color) {`<br>
+  `color:darken(@color,10%);`<br>
+`}`<br>
+`.mixin3 (light,@color) {`<br>
+  `color: lighten(@color,10%);`<br>
+`}`<br>
+`.mixin3 (@_,@color) {`<br>
+  `display: block;`<br>
+`}`<br>
+`@switch:light;`<br>
+`.class2 {`<br>
+  `.mixin3(@switch,#888);`<br>
+`}`<br>
+#匹配值和参数数量<br>
+#Guards用来表达式匹配<br>
+`.mixin4 (@a) when (lightness(@a)>=50%) {`<br>
+  `background-color: black;`<br>
+`}`<br>
+`.mixin4 (@a) when (lightness(@a)<50%) {`<br>
+  `background-color: white;`<br>
+`}`<br>
+`.mixin4 (@a) {`<br>
+  `color: @a;`<br>
+`}`<br>
+`.class3 { .mixin4(#ddd) }`<br>
+`.class4 { .mixin4(#555) }`<br>
+#Guards 支持的运算符包括：>>==<<<br>
+#true关键字是唯一判断为真的值<br>
+#.truth (@a) when (@a) {...}<br>
+#.truth (@a) when (@a=true) {...}<br>
+#不为true的为假<br>
+#多个Guards通过逗号分隔，任意一个为true匹配成功<br>
+>值得注意的是不同的参数之间也可以比较，而参与比较的也可以一个参数都没有<br>
